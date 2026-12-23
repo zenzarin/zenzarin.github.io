@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FiBookOpen } from 'react-icons/fi';
 import { LuPresentation } from 'react-icons/lu';
 import Hanko from './Hanko.jsx';
-import { ui } from '../data/ui.js';
-import { profile } from '../data/profile.js';
+import { LANGUAGES, useI18n } from '../i18n/I18nProvider.jsx';
+import { ui as uiAll } from '../i18n/ui.js';
 import { useThemeMode } from '../ThemeModeProvider.jsx';
 
-const IDS = ui.sections.map((s) => s.id);
+// Section ids are the same in every language.
+const IDS = uiAll.en.sections.map((s) => s.id);
 
 function useActiveSection() {
   const [active, setActive] = useState(IDS[0]);
@@ -36,7 +37,28 @@ function useActiveSection() {
   return active;
 }
 
+function LangSwitch() {
+  const { lang, setLang, t } = useI18n();
+  return (
+    <div className="lang-seg" role="group" aria-label={t.nav.language}>
+      {LANGUAGES.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          lang={l.code}
+          aria-pressed={l.code === lang}
+          aria-label={l.label}
+          onClick={() => setLang(l.code)}
+        >
+          {l.short}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function BoardToggle() {
+  const { t: ui } = useI18n();
   const { mode, toggle } = useThemeMode();
   const label = mode === 'chalkboard' ? ui.board.toNotebook : ui.board.toChalk;
   return (
@@ -48,6 +70,8 @@ function BoardToggle() {
 }
 
 export default function Navigation() {
+  const { t: ui, content } = useI18n();
+  const { profile } = content;
   const active = useActiveSection();
   const [open, setOpen] = useState(false);
 
@@ -62,7 +86,7 @@ export default function Navigation() {
     <>
       <header className="nav">
         <nav className="nav__in wrap" aria-label="Main">
-          <a className="brand" href="#about" aria-label={`${profile.name} — back to top`}>
+          <a className="brand" href="#about" aria-label={`${profile.name} — ${ui.nav.backToTop}`}>
             <Hanko />
             <span className="brand__name">{profile.name}</span>
           </a>
@@ -82,6 +106,7 @@ export default function Navigation() {
           </div>
 
           <div className="nav__tools">
+            <LangSwitch />
             <BoardToggle />
             <button
               type="button"
@@ -90,7 +115,7 @@ export default function Navigation() {
               aria-expanded={open}
               aria-controls="site-menu"
             >
-              Menu
+              {ui.nav.menu}
             </button>
           </div>
         </nav>
@@ -103,7 +128,7 @@ export default function Navigation() {
             className="drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Table of contents"
+            aria-label={ui.nav.contents}
             initial={{ y: '-100%' }}
             animate={{ y: 0 }}
             exit={{ y: '-100%' }}
@@ -112,10 +137,10 @@ export default function Navigation() {
             <div className="drawer__top">
               <span className="brand">
                 <Hanko />
-                <span className="brand__name">Contents</span>
+                <span className="brand__name">{ui.nav.contents}</span>
               </span>
               <button type="button" className="menu-btn" onClick={() => setOpen(false)}>
-                Close
+                {ui.nav.close}
               </button>
             </div>
             <ol>
@@ -128,7 +153,7 @@ export default function Navigation() {
                   >
                     <small>{i + 1}</small>
                     {s.label}
-                    <em lang="ja">{s.jp}</em>
+                    <em lang={ui.altLang}>{s.alt}</em>
                   </a>
                 </li>
               ))}

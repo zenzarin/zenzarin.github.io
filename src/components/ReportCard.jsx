@@ -1,8 +1,7 @@
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
 import Hanamaru from './Hanamaru.jsx';
-import { degree, schools } from '../data/education.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 function Gauge({ value, max }) {
   const r = 46;
@@ -26,6 +25,8 @@ function Gauge({ value, max }) {
 }
 
 export default function ReportCard() {
+  const { t: ui, content } = useI18n();
+  const { degree, schools } = content;
   return (
     <section id="grades" className="section wrap">
       <SectionHead id="grades" title={ui.grades.title} lead={ui.grades.lead} />
@@ -84,11 +85,11 @@ export default function ReportCard() {
                     <td>{c.name}</td>
                     <td>
                       {c.grade ? (
-                        <span className="grade" aria-label={`Grade ${c.grade}`}>
+                        <span className="grade" aria-label={`${ui.grades.grade} ${c.grade}`}>
                           {c.grade}
                         </span>
                       ) : (
-                        <span className="grade grade--none" aria-label="No grade listed">
+                        <span className="grade grade--none" aria-label={ui.grades.noGrade}>
                           —
                         </span>
                       )}
@@ -104,7 +105,7 @@ export default function ReportCard() {
       <div className="schools">
         {schools.map((s) => (
           <Reveal className="card school" key={s.title}>
-            {s.perfect && <Hanamaru title="Perfect score" />}
+            {s.perfect && <Hanamaru title={ui.grades.perfect} />}
             <h3>{s.title}</h3>
             <p>
               {s.school} · {s.period}

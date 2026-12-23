@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion';
 import { FiArrowDown, FiMail } from 'react-icons/fi';
 import Hanko from './Hanko.jsx';
-import { profile } from '../data/profile.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 const rise = (i) => ({
   initial: { opacity: 0, y: 30 },
@@ -19,19 +18,22 @@ const Arrow = () => (
 );
 
 export default function Hero() {
-  const [first, ...rest] = profile.name.split(' ');
+  const { t: ui, content } = useI18n();
+  const { profile } = content;
   return (
     <section id="about" className="hero wrap">
       <div className="hero__grid">
         <div>
           <motion.span className="hero__hello hand" {...rise(0)}>
             {ui.hero.hello}{' '}
-            <span lang="ja" style={{ fontFamily: 'var(--f-body)', fontWeight: 700, fontSize: '0.8em', marginLeft: 6 }}>
-              {ui.hero.helloJp}
+            <span lang={ui.hero.helloAltLang} className="hero__hello-alt">
+              {ui.hero.helloAlt}
             </span>
           </motion.span>
           <motion.h1 className="hero__name" {...rise(1)}>
-            <span className="hl">{first}</span> {rest.join(' ')}
+            <span className="hl">{profile.firstName}</span>
+            {profile.nameSep}
+            <span className="hero__last">{profile.lastName}</span>
           </motion.h1>
           <motion.div {...rise(2)}>
             <div className="hero__title">{profile.title}</div>

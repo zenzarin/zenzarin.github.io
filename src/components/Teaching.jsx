@@ -1,12 +1,13 @@
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
-import { stages, teaching } from '../data/teaching.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 // Crayon colours, one per role (cycled).
 const COLORS = ['#e0565b', '#3d6fb6', '#e5a823', '#3fa57a', '#9a6bc8', '#e07a3d', '#2a9db0'];
 
 export default function Teaching() {
+  const { t: ui, content } = useI18n();
+  const { stages, teaching } = content;
   const rows = teaching.map((t, i) => ({ ...t, color: COLORS[i % COLORS.length] }));
   const gridRows = rows.filter((t) => t.stages.length > 0);
 
@@ -41,7 +42,7 @@ export default function Teaching() {
                       <span
                         className={`cell${on ? ' cell--on' : ''}`}
                         style={on ? { '--c': t.color } : undefined}
-                        aria-label={on ? 'yes' : 'no'}
+                        aria-label={on ? ui.teaching.yes : ui.teaching.no}
                         role="img"
                       />
                     </td>

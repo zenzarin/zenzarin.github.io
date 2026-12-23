@@ -2,8 +2,8 @@
 
 Academic portfolio for **Zarin Tasnim** — educator, undergraduate researcher and Digital
 Business & Innovation student at Tokyo International University.
-Built with **React + Vite + Framer Motion** and plain CSS, deployed to **GitHub Pages** at
-<https://zenzarin.github.io/>.
+Built with **React + Vite + Framer Motion** and plain CSS, deployed to **GitHub Pages**.
+English at <https://zenzarin.github.io/>, Japanese at <https://zenzarin.github.io/ja/>.
 
 **Design:** a Japanese school notebook — 方眼 grid paper with a red margin line, a red
 *hanko* seal (ザリン) as the logo, a washi-taped polaroid, sticky notes, a report card with
@@ -21,7 +21,8 @@ npm run preview   # serve the production build locally
 
 ## Editing content
 
-All text lives in `src/data/` — no component code needs to change:
+All text lives in `src/data/` (English) and `src/data/ja/` (Japanese, same order as the
+English lists) — no component code needs to change:
 
 | File | What it controls |
 | --- | --- |
@@ -32,7 +33,7 @@ All text lives in `src/data/` — no component code needs to change:
 | `education.js` | Report card: GPA, courses & grades, scholarships, HSC/SSC |
 | `languages.js` | Languages, English CEFR breakdown, digital skills |
 | `awards.js` | Awards (with hanamaru) and "beyond the classroom" |
-| `ui.js` | Section names, button labels — and the few jokes (`notes`) |
+| `../i18n/ui.js` | Section names, button labels — and the few jokes (`notes`), in English and Japanese |
 | `public/zarin.jpg` | Photo |
 
 Styling is in `src/styles/global.css`; colours and fonts are CSS variables at the top.
@@ -40,9 +41,10 @@ Styling is in `src/styles/global.css`; colours and fonts are CSS variables at th
 ### Fonts
 
 Fonts are self-hosted (no Google Fonts request): Fraunces, Zen Maru Gothic and Caveat via
-`@fontsource`. Japanese text uses a tiny subset of Zen Maru Gothic (~6 KB instead of 1.5 MB).
-After adding new Japanese text, run `python scripts/subset-jp-font.py` (needs
-`pip install fonttools brotli`). Missing characters still show in a system font.
+`@fontsource`. Japanese text uses small subsets of Zen Maru Gothic and Klee One (a classroom
+handwriting font for the margin notes) — about 70–100 KB each instead of 1.5 MB+.
+**After adding or changing Japanese text**, run `python scripts/subset-jp-font.py` (needs
+`pip install fonttools brotli` and `npm install`). Missing characters still show in a system font.
 
 ## Deployment
 

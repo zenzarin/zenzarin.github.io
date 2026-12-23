@@ -1,9 +1,10 @@
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
-import { research, methods } from '../data/research.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 export default function Research() {
+  const { t: ui, content } = useI18n();
+  const { research, methods } = content;
   return (
     <section id="research" className="section wrap">
       <SectionHead id="research" title={ui.research.title} lead={ui.research.lead} />
@@ -20,7 +21,7 @@ export default function Research() {
             <div>
               <p style={{ margin: 0 }}>{r.description}</p>
               <dl className="kv">
-                <dt>Topic</dt>
+                <dt>{ui.research.topic}</dt>
                 <dd>{r.topic}</dd>
                 <dt>{ui.research.target}</dt>
                 <dd>

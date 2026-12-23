@@ -1,11 +1,12 @@
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
-import { languages, englishCefr, digitalSkills } from '../data/languages.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 const SCALE = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export default function Languages() {
+  const { t: ui, content } = useI18n();
+  const { languages, englishCefr, digitalSkills } = content;
   return (
     <section id="languages" className="section wrap">
       <SectionHead id="languages" title={ui.languages.title} lead={ui.languages.lead} />

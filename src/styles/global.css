@@ -1,10 +1,29 @@
-/* Tiny Japanese subset for the hanko seal and labels — see scripts/subset-jp-font.py */
+/* Small Japanese subsets (hanko, labels, Japanese page) — see scripts/subset-jp-font.py */
+/* Own family name, so it never competes with the Latin Zen Maru Gothic files */
 @font-face {
-  font-family: 'Zen Maru Gothic';
+  font-family: 'Zen Maru JP';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../fonts/zen-maru-gothic-jp-subset-400.woff2') format('woff2');
+  unicode-range: U+2E80-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Zen Maru JP';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('../fonts/zen-maru-gothic-jp-subset-700.woff2') format('woff2');
+  unicode-range: U+2E80-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Klee One';
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('../fonts/zen-maru-gothic-jp-subset-700.woff2') format('woff2');
+  src: url('../fonts/klee-one-jp-subset-600.woff2') format('woff2');
   unicode-range: U+2E80-9FFF, U+FF00-FFEF;
 }
 
@@ -42,9 +61,9 @@
   --board: #24403a;
   --board-ink: #eef1e8;
 
-  --f-display: 'Fraunces Variable', Georgia, serif;
-  --f-body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
-  --f-hand: 'Caveat', 'Segoe Print', cursive;
+  --f-display: 'Fraunces Variable', 'Zen Maru JP', Georgia, serif;
+  --f-body: 'Zen Maru Gothic', 'Zen Maru JP', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+  --f-hand: 'Caveat', 'Klee One', 'Segoe Print', cursive;
 
   --wrap: 1180px;
   --gutter: clamp(18px, 4vw, 44px);
@@ -1682,5 +1701,113 @@ button {
 @media (max-width: 420px) {
   .photo .hanko--big {
     right: -4px;
+  }
+}
+
+/* ---------- language switch & Japanese page ---------- */
+
+.lang-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+}
+
+.lang-seg button {
+  height: 30px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.lang-seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hero__hello-alt {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 0.8em;
+  margin-left: 6px;
+}
+
+.hero__hello-alt:lang(en) {
+  font-family: var(--f-hand);
+  font-size: 1em;
+}
+
+@media (max-width: 520px) {
+  .nav .brand__name {
+    display: none;
+  }
+}
+
+/* Japanese typography: no negative tracking, stricter line breaking, calmer sizes */
+:root:lang(ja) body {
+  line-break: strict;
+}
+
+:root:lang(ja) .hero__name,
+:root:lang(ja) .sec-head h2,
+:root:lang(ja) .index-card h3,
+:root:lang(ja) .lesson h3 {
+  letter-spacing: 0.01em;
+}
+
+:root:lang(ja) .hero__name {
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  line-height: 1.1;
+}
+
+:root:lang(ja) .sec-head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.25;
+}
+
+:root:lang(ja) .office h2 {
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  line-height: 1.2;
+}
+
+:root:lang(ja) .hand,
+:root:lang(ja) .margin-note,
+:root:lang(ja) .photo__note,
+:root:lang(ja) .ruled__date,
+:root:lang(ja) .lesson__period {
+  font-size: 1.15rem;
+}
+
+:root:lang(ja) .hero__hello {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+}
+
+:root:lang(ja) .comment {
+  font-size: 1.3rem;
+}
+
+/* never split a name part across lines (breaks only at the ・ / space between them) */
+.hero__name .hl,
+.hero__last {
+  white-space: nowrap;
+}
+
+.cefr__axis {
+  overflow-wrap: normal;
+}
+
+:root:lang(ja) .cefr__row,
+:root:lang(ja) .cefr__axis {
+  grid-template-columns: 180px 1fr 36px;
+}
+
+@media (max-width: 520px) {
+  :root:lang(ja) .cefr__row,
+  :root:lang(ja) .cefr__axis {
+    grid-template-columns: 110px 1fr 30px;
   }
 }

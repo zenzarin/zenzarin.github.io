@@ -1,10 +1,11 @@
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
 import Hanamaru from './Hanamaru.jsx';
-import { awards, beyond } from '../data/awards.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 export default function Awards() {
+  const { t: ui, content } = useI18n();
+  const { awards, beyond } = content;
   return (
     <section id="awards" className="section wrap">
       <SectionHead id="awards" title={ui.awards.title} lead={ui.awards.lead} />

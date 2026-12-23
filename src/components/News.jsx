@@ -1,9 +1,10 @@
 import Reveal from './Reveal.jsx';
 import SectionHead from './SectionHead.jsx';
-import { news } from '../data/news.js';
-import { ui } from '../data/ui.js';
+import { useI18n } from '../i18n/I18nProvider.jsx';
 
 export default function News() {
+  const { t: ui, content } = useI18n();
+  const { news } = content;
   return (
     <section id="news" className="section wrap">
       <SectionHead id="news" title={ui.news.title} lead={ui.news.lead} />

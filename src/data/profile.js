@@ -1,9 +1,12 @@
 // Everything about Zarin that appears on the page lives in src/data/.
 // Edit these files — no component code needs to change.
+// Japanese versions are in src/data/ja/ (same order as the English lists).
 
 export const profile = {
   name: 'Zarin Tasnim',
   firstName: 'Zarin',
+  lastName: 'Tasnim',
+  nameSep: ' ',
   // Katakana shown inside the red hanko seal (logo).
   seal: 'ザリン',
   title: 'Digital Business & Innovation student · educator · undergraduate researcher',
