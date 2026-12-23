@@ -1,0 +1,93 @@
+// School stages used for the "who I've taught" timetable grid.
+export const stages = [
+  { id: 'pre', label: 'Nursery & Pre-K' },
+  { id: 'primary', label: 'Primary' },
+  { id: 'junior', label: 'Junior high' },
+  { id: 'senior', label: 'Senior high / O-Level' },
+  { id: 'uni', label: 'University' },
+];
+
+// Newest first. `stages` marks which columns of the grid a role covers.
+export const teaching = [
+  {
+    role: 'Assistant Teacher, Nursery / Pre',
+    org: 'Beyondia International School Kashiwanoha',
+    period: 'Mar 2026 – Present',
+    place: 'Kashiwa, Chiba · part-time',
+    tag: 'IB PYP candidate school',
+    stages: ['pre'],
+    learners: 'Ages 1–6, multicultural backgrounds',
+    points: [
+      'Support English instruction for nursery and pre-kindergarten children.',
+      'Help lead teachers deliver play-based, inquiry-driven lessons that build early literacy, curiosity and speaking confidence.',
+      'Prepare activities that encourage communication in multilingual classrooms.',
+    ],
+  },
+  {
+    role: 'Group Leader, Global Studies Programs',
+    org: 'ISA Inc.',
+    period: 'May 2024 – Present',
+    place: 'Schools across Japan · 40 programmes',
+    tag: 'Global Education Planning Division',
+    stages: ['junior', 'senior'],
+    learners: 'Groups of 6–8 junior & senior high students',
+    points: [
+      'Lead discussions on self-discovery, diversity, entrepreneurship and leadership with a lead facilitator.',
+      'Give speeches on personal values, goals, life experiences and culture as a role model.',
+      'Keep the room a safe, comfortable space where students speak freely.',
+    ],
+  },
+  {
+    role: 'Student Assistant, J-Track First Year Seminar',
+    org: 'Tokyo International University',
+    period: 'Oct 2026',
+    place: 'Classroom exchange',
+    tag: 'Selected by E-Track Academic Affairs',
+    stages: ['uni'],
+    learners: 'Japanese first-year students',
+    points: ['Delivered a 15–20-minute English presentation on Bangladesh, followed by Q&A and conversation.'],
+  },
+  {
+    role: 'Captain (Group Leader), English Camp',
+    org: 'Kita Ward Board of Education',
+    period: 'Sep 2026',
+    place: 'Nasu, Tochigi · 3-day residential',
+    tag: 'English immersion',
+    stages: ['junior'],
+    learners: '8th graders, ages 13–14',
+    points: ['Led a group through an English-only residential camp, facilitating cross-cultural exchange.'],
+  },
+  {
+    role: 'Global Leader',
+    org: 'LbE Japan Co., Ltd.',
+    period: 'Apr 2025 – Apr 2026',
+    place: 'Global Village programmes',
+    tag: 'LbE Global Leader Community',
+    stages: [],
+    learners: 'Japanese students',
+    points: ['International-student Global Leader in Global Village programmes for Japanese schools.'],
+  },
+  {
+    role: 'Assistant Teacher, English & Mathematics',
+    org: 'Dhaka, Bangladesh',
+    period: 'Feb 2019 – Sep 2022',
+    place: 'Classroom',
+    tag: 'O-Level',
+    stages: ['senior'],
+    learners: 'O-Level students',
+    points: [
+      'Supported classroom instruction in English and Mathematics.',
+      'Developed teaching materials and worksheets aligned with curriculum outcomes.',
+    ],
+  },
+  {
+    role: 'Private Tutor, English & Mathematics',
+    org: 'Dhaka, Bangladesh',
+    period: '2018 – 2022',
+    place: 'One-on-one',
+    tag: 'Grades 1–5',
+    stages: ['primary'],
+    learners: 'Grade 1–5 students',
+    points: ['Tailored lessons to each learner’s level and reported progress to parents.'],
+  },
+];
