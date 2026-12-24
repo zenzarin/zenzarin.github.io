@@ -1,7 +1,8 @@
 // Page text that is not CV data: section titles, buttons and the few jokes.
 // The jokes are all in `notes` — delete any you don't like.
 // `alt` is the section name in the *other* language (shown on the red tab).
-export const ui = {
+// `ui` is the academic portfolio; `teacher` below overrides what differs on /sensei/.
+const academic = {
   en: {
     meta: {
       title: 'Zarin Tasnim · Education, global development & digital business',
@@ -24,6 +25,9 @@ export const ui = {
       close: 'Close',
       contents: 'Contents',
       language: 'Language',
+      portfolio: 'Portfolio',
+      academic: 'Academic',
+      teacher: 'Teacher',
       backToTop: 'back to top',
     },
     hero: {
@@ -119,6 +123,9 @@ export const ui = {
       close: '閉じる',
       contents: '目次',
       language: '言語',
+      portfolio: 'ポートフォリオ',
+      academic: '進学',
+      teacher: '教員',
       backToTop: 'トップへ戻る',
     },
     hero: {
@@ -191,4 +198,64 @@ export const ui = {
       toNotebook: 'ノートモード',
     },
   },
+};
+
+const teacher = {
+  en: {
+    meta: {
+      title: 'Zarin Tasnim · English teacher & ALT candidate in Japan',
+      description:
+        'Zarin Tasnim – over five years of teaching and tutoring in Japan and Bangladesh. TOEIC 880, IELTS Speaking 7.0. Seeking a full-time ALT position from 2027.',
+    },
+    sections: [
+      { id: 'about', label: 'About', alt: 'はじめに' },
+      { id: 'news', label: 'News', alt: '連絡帳' },
+      { id: 'teaching', label: 'Teaching', alt: '授業' },
+      { id: 'skills', label: 'Skills', alt: '特技' },
+      { id: 'grades', label: 'Report card', alt: '成績表' },
+      { id: 'languages', label: 'Languages', alt: '言語' },
+      { id: 'awards', label: 'Awards', alt: '花丸' },
+      { id: 'contact', label: 'Office hours', alt: '連絡先' },
+    ],
+    teaching: { lead: 'Over five years of teaching, tutoring and mentoring in Japan and Bangladesh — from nursery to O-Level.' },
+    skills: { title: 'Classroom skills', lead: 'What I bring to a school, and when I can start.', availability: 'Availability' },
+    grades: { lead: 'English test scores, my degree and the school years before it.' },
+    contact: { lead: 'Happy to talk with schools, boards of education and dispatch companies about ALT and teaching positions.' },
+  },
+  ja: {
+    meta: {
+      title: 'ザリン・タスニム · 英語指導・ALT志望',
+      description:
+        'ザリン・タスニム – 日本とバングラデシュで5年以上の指導経験。TOEIC 880、IELTSスピーキング7.0。2027年からのフルタイムALT職を希望しています。',
+    },
+    sections: [
+      { id: 'about', label: 'はじめに', alt: 'About' },
+      { id: 'news', label: '連絡帳', alt: 'News' },
+      { id: 'teaching', label: '授業', alt: 'Teaching' },
+      { id: 'skills', label: '特技', alt: 'Skills' },
+      { id: 'grades', label: '成績表', alt: 'Report card' },
+      { id: 'languages', label: '言語', alt: 'Languages' },
+      { id: 'awards', label: '花丸', alt: 'Awards' },
+      { id: 'contact', label: '連絡先', alt: 'Office hours' },
+    ],
+    teaching: { lead: '日本とバングラデシュで5年以上の教育・指導・メンタリング経験 — ナーサリーからOレベルまで。' },
+    skills: { title: '指導スキル', lead: '学校で活かせる力と、勤務を始められる時期。', availability: '勤務可能時期' },
+    grades: { lead: '英語の試験スコア、大学の学位と、それ以前の学校での成績。' },
+    contact: { lead: 'ALT・教員のお仕事について、学校、教育委員会、派遣会社の皆さまからのご連絡をお待ちしています。' },
+  },
+};
+
+// Override one level deep: each top-level block is merged key by key.
+const merge = (base, extra) => {
+  const out = { ...base };
+  for (const [key, value] of Object.entries(extra)) {
+    out[key] = Array.isArray(value) ? value : { ...base[key], ...value };
+  }
+  return out;
+};
+
+// ui[portfolio][language]
+export const ui = {
+  academic,
+  teacher: { en: merge(academic.en, teacher.en), ja: merge(academic.ja, teacher.ja) },
 };

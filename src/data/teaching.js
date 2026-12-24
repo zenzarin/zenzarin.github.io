@@ -20,7 +20,7 @@ export const teaching = [
     points: [
       'Support English instruction for nursery and pre-kindergarten children.',
       'Help lead teachers deliver play-based, inquiry-driven lessons that build early literacy, curiosity and speaking confidence.',
-      'Prepare activities that encourage communication in multilingual classrooms.',
+      'Support lead and fellow teachers in preparing activities that encourage communication in multilingual classrooms.',
     ],
   },
   {

@@ -4,15 +4,12 @@ import { FiBookOpen } from 'react-icons/fi';
 import { LuPresentation } from 'react-icons/lu';
 import Hanko from './Hanko.jsx';
 import { LANGUAGES, useI18n } from '../i18n/I18nProvider.jsx';
-import { ui as uiAll } from '../i18n/ui.js';
 import { useThemeMode } from '../ThemeModeProvider.jsx';
 
-// Section ids are the same in every language.
-const IDS = uiAll.en.sections.map((s) => s.id);
-
-function useActiveSection() {
-  const [active, setActive] = useState(IDS[0]);
+function useActiveSection(sections) {
+  const [active, setActive] = useState('about');
   useEffect(() => {
+    const IDS = sections.map((s) => s.id);
     const onScroll = () => {
       const probe = window.scrollY + window.innerHeight * 0.33;
       let current = IDS[0];
@@ -33,7 +30,7 @@ function useActiveSection() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [sections]);
   return active;
 }
 
@@ -57,6 +54,20 @@ function LangSwitch() {
   );
 }
 
+// Academic ⇄ teacher portfolio.
+function PortfolioSwitch() {
+  const { variant, setVariant, t } = useI18n();
+  return (
+    <div className="lang-seg portfolio-seg" role="group" aria-label={t.nav.portfolio}>
+      {['academic', 'teacher'].map((v) => (
+        <button key={v} type="button" aria-pressed={v === variant} onClick={() => setVariant(v)}>
+          {t.nav[v]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function BoardToggle() {
   const { t: ui } = useI18n();
   const { mode, toggle } = useThemeMode();
@@ -72,7 +83,7 @@ function BoardToggle() {
 export default function Navigation() {
   const { t: ui, content } = useI18n();
   const { profile } = content;
-  const active = useActiveSection();
+  const active = useActiveSection(ui.sections);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -106,6 +117,7 @@ export default function Navigation() {
           </div>
 
           <div className="nav__tools">
+            <PortfolioSwitch />
             <LangSwitch />
             <BoardToggle />
             <button

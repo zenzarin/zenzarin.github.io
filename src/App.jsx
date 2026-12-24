@@ -8,17 +8,23 @@ import ReportCard from './components/ReportCard.jsx';
 import Languages from './components/Languages.jsx';
 import Awards from './components/Awards.jsx';
 import OfficeHours from './components/OfficeHours.jsx';
+import Skills from './components/Skills.jsx';
+import { useI18n } from './i18n/I18nProvider.jsx';
 
 export default function App() {
+  const { variant } = useI18n();
+  const teacher = variant === 'teacher';
   return (
     // Respect the OS "reduce motion" setting for every animation.
     <MotionConfig reducedMotion="user">
       <Navigation />
-      <main>
+      {/* Keyed so that switching portfolio replays the entrance animations. */}
+      <main key={variant}>
         <Hero />
         <News />
-        <Research />
+        {!teacher && <Research />}
         <Teaching />
+        {teacher && <Skills />}
         <ReportCard />
         <Languages />
         <Awards />

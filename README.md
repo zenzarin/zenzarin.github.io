@@ -3,7 +3,12 @@
 Academic portfolio for **Zarin Tasnim** — educator, undergraduate researcher and Digital
 Business & Innovation student at Tokyo International University.
 Built with **React + Vite + Framer Motion** and plain CSS, deployed to **GitHub Pages**.
-English at <https://zenzarin.github.io/>, Japanese at <https://zenzarin.github.io/ja/>.
+Two portfolios, switched with the Academic / Teacher toggle, each in two languages:
+
+| | English | Japanese |
+| --- | --- | --- |
+| Academic | <https://zenzarin.github.io/> | <https://zenzarin.github.io/ja/> |
+| Teacher | <https://zenzarin.github.io/sensei/> | <https://zenzarin.github.io/ja/sensei/> |
 
 **Design:** a Japanese school notebook — 方眼 grid paper with a red margin line, a red
 *hanko* seal (ザリン) as the logo, a washi-taped polaroid, sticky notes, a report card with
@@ -21,7 +26,7 @@ npm run preview   # serve the production build locally
 
 ## Editing content
 
-All text lives in `src/data/` (English) and `src/data/ja/` (Japanese, same order as the
+Academic text lives in `src/data/` (English) and `src/data/ja/` (Japanese, same order as the
 English lists) — no component code needs to change:
 
 | File | What it controls |
@@ -34,7 +39,9 @@ English lists) — no component code needs to change:
 | `languages.js` | Languages, English CEFR breakdown, digital skills |
 | `awards.js` | Awards (with hanamaru) and "beyond the classroom" |
 | `../i18n/ui.js` | Section names, button labels — and the few jokes (`notes`), in English and Japanese |
+| `sensei/en.js`, `sensei/ja.js` | The whole teacher portfolio (it reuses schools, awards and languages from the academic files) |
 | `public/zarin.jpg` | Photo |
+| `public/og/` | Link-preview cards; rebuild with `node scripts/make-og-images.mjs` |
 
 Styling is in `src/styles/global.css`; colours and fonts are CSS variables at the top.
 

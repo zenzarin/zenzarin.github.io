@@ -83,17 +83,20 @@ export default function ReportCard() {
                 {group.courses.map((c) => (
                   <tr key={c.name}>
                     <td>{c.name}</td>
-                    <td>
-                      {c.grade ? (
-                        <span className="grade" aria-label={`${ui.grades.grade} ${c.grade}`}>
-                          {c.grade}
-                        </span>
-                      ) : (
-                        <span className="grade grade--none" aria-label={ui.grades.noGrade}>
-                          —
-                        </span>
-                      )}
-                    </td>
+                    {/* A list with no grades at all gets no grade column. */}
+                    {group.courses.some((x) => x.grade) && (
+                      <td>
+                        {c.grade ? (
+                          <span className="grade" aria-label={`${ui.grades.grade} ${c.grade}`}>
+                            {c.grade}
+                          </span>
+                        ) : (
+                          <span className="grade grade--none" aria-label={ui.grades.noGrade}>
+                            —
+                          </span>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

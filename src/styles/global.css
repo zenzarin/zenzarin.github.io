@@ -1811,3 +1811,97 @@ button {
     grid-template-columns: 110px 1fr 30px;
   }
 }
+
+/* ---------- portfolio switch (academic / teacher) ---------- */
+
+.lang-seg button,
+.menu-btn {
+  white-space: nowrap;
+}
+
+/* On smaller screens the seal alone is the logo, to make room for both switches. */
+@media (max-width: 699px) {
+  .nav .brand__name {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .nav__in {
+    gap: 6px;
+  }
+  .nav__tools {
+    gap: 4px;
+  }
+  .nav .hanko {
+    width: 38px;
+    height: 38px;
+    font-size: 10px;
+  }
+  .nav .lang-seg button {
+    min-width: 0;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .nav .board-toggle {
+    padding: 0 8px;
+  }
+  .nav .menu-btn {
+    padding: 0 10px;
+  }
+}
+
+/* The smallest phones: the board toggle gives way. */
+@media (max-width: 359px) {
+  .nav .board-toggle {
+    display: none;
+  }
+}
+
+/* Eight section links plus two switches need more room than before. */
+@media (min-width: 1180px) {
+  .nav__link {
+    padding: 6px 5px;
+    gap: 3px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .nav__in {
+    gap: 8px;
+  }
+  .nav .brand__name {
+    display: none;
+  }
+}
+
+/* ---------- classroom skills (teacher portfolio) ---------- */
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.skills__item {
+  padding: 20px 22px;
+}
+
+.skills__item h3 {
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.skills__availability {
+  margin-top: 14px;
+}
+
+.skills__availability .kv {
+  margin: 0;
+}

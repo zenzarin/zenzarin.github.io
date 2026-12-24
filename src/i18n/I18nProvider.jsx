@@ -1,46 +1,61 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ui } from './ui.js';
 import { content } from './content.js';
+import { ROUTES, routeFromPath } from './routes.js';
 
 export const LANGUAGES = [
   { code: 'en', short: 'EN', label: 'English' },
   { code: 'ja', short: '日本語', label: '日本語' },
 ];
 
-// English lives at `/`, Japanese at `/ja/`. The URL is the single source of truth,
-// so links to /ja/ and the browser back/forward buttons just work.
-const PATHS = { en: '/', ja: '/ja/' };
-const langFromPath = (pathname) => (/^\/ja(\/|$)/.test(pathname) ? 'ja' : 'en');
-
+// URLs are listed in routes.js, so links and the browser back/forward buttons just work.
 const I18nContext = createContext(null);
 
 export function I18nProvider({ children }) {
-  const [lang, setLangState] = useState(() => langFromPath(window.location.pathname));
+  const [route, setRoute] = useState(() => routeFromPath(window.location.pathname));
+  const { lang, variant } = route;
 
   useEffect(() => {
-    const onPopState = () => setLangState(langFromPath(window.location.pathname));
+    const onPopState = () => setRoute(routeFromPath(window.location.pathname));
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const go = useCallback((next, hash) => {
+    window.history.pushState({}, '', ROUTES[next.variant][next.lang] + hash);
+    setRoute(next);
+  }, []);
+
+  // Keep the current section (#teaching etc.) when switching language.
   const setLang = useCallback(
     (next) => {
-      if (next === lang || !PATHS[next]) return;
-      // Keep the current section (#teaching etc.) when switching language.
-      window.history.pushState({}, '', PATHS[next] + window.location.hash);
-      setLangState(next);
+      if (next !== lang) go({ variant, lang: next }, window.location.hash);
     },
-    [lang],
+    [go, lang, variant],
+  );
+
+  // A different portfolio starts again from the top.
+  const setVariant = useCallback(
+    (next) => {
+      if (next === variant) return;
+      go({ variant: next, lang }, '');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    },
+    [go, lang, variant],
   );
 
   // Keep the document metadata in sync with the active language.
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = ui[lang].meta.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', ui[lang].meta.description);
-  }, [lang]);
+    const { title, description } = ui[variant][lang].meta;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }, [lang, variant]);
 
-  const value = useMemo(() => ({ lang, setLang, t: ui[lang], content: content[lang] }), [lang, setLang]);
+  const value = useMemo(
+    () => ({ lang, setLang, variant, setVariant, t: ui[variant][lang], content: content[variant][lang] }),
+    [lang, setLang, variant, setVariant],
+  );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

@@ -4,7 +4,7 @@ import Reveal from './Reveal.jsx';
 import { useI18n } from '../i18n/I18nProvider.jsx';
 
 export default function OfficeHours() {
-  const { t: ui, content } = useI18n();
+  const { t: ui, content, variant } = useI18n();
   const { profile } = content;
   const index = ui.sections.findIndex((s) => s.id === 'contact');
   const section = ui.sections[index];
@@ -29,9 +29,11 @@ export default function OfficeHours() {
             <a href={`mailto:${profile.email}`}>
               <FiMail /> {ui.contact.email}
             </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
-              <FiGithub /> github.com/{profile.githubUser}
-            </a>
+            {variant === 'academic' && (
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                <FiGithub /> github.com/{profile.githubUser}
+              </a>
+            )}
             <span>
               <FiMapPin /> {ui.contact.location} {profile.location}
             </span>
